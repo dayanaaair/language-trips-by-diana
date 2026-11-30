@@ -26,6 +26,9 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
 
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+window.setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+}, 1400);
 
 const storyDialog = document.querySelector('#story-dialog');
 const storyDialogContent = storyDialog?.querySelector('.story-dialog__content');
@@ -58,6 +61,35 @@ storyDialog?.addEventListener('close', () => {
   storyTrigger = null;
 });
 
+const videoDialog = document.querySelector('#video-dialog');
+const videoDialogClose = videoDialog?.querySelector('.video-dialog__close');
+const videoPlayer = videoDialog?.querySelector('video');
+let videoTrigger = null;
+
+document.querySelectorAll('[data-video]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (!videoDialog) return;
+    videoTrigger = button;
+    videoDialog.showModal();
+    document.body.classList.add('dialog-open');
+    videoDialogClose?.focus();
+  });
+});
+
+videoDialogClose?.addEventListener('click', () => videoDialog.close());
+
+videoDialog?.addEventListener('click', (event) => {
+  if (event.target === videoDialog) videoDialog.close();
+});
+
+videoDialog?.addEventListener('close', () => {
+  videoPlayer?.pause();
+  if (videoPlayer) videoPlayer.currentTime = 0;
+  document.body.classList.remove('dialog-open');
+  videoTrigger?.focus();
+  videoTrigger = null;
+});
+
 const form = document.querySelector('#application-form');
 const status = document.querySelector('#form-status');
 
@@ -85,7 +117,7 @@ form?.addEventListener('submit', async (event) => {
     await navigator.clipboard.writeText(message);
     status.textContent = 'Заявка скопирована. Вставьте её в открывшийся чат и нажмите «Отправить».';
   } catch {
-    status.textContent = 'Открылся чат с Дианой. Скопируйте данные из формы и отправьте их сообщением.';
+    status.textContent = 'Открылся чат со мной. Скопируйте данные из формы и отправьте их сообщением.';
   }
 
   if (!telegramWindow) {
