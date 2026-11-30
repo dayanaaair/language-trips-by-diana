@@ -47,12 +47,17 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .hero__photo { background: url("assets/first-season/street-group.jpg") center 58% / cover no-repeat; transform: scale(1.02); }
 .hero__shade { background: linear-gradient(90deg, rgba(18,15,13,.82) 0%, rgba(18,15,13,.47) 52%, rgba(18,15,13,.06) 100%), linear-gradient(0deg, rgba(10,8,7,.58), transparent 42%); }
 .hero__content { position: relative; z-index: 2; width: min(62rem, 85%); padding: clamp(8rem, 15vh, 12rem) var(--side) clamp(6rem, 12vh, 9rem); }
+.hero__date { display: inline-block; margin: 0 0 1.35rem; padding: .55rem .9rem; border: 1px solid rgba(255,255,255,.58); border-radius: 100px; font-size: 1rem; font-weight: 700; letter-spacing: .08em; }
 .kicker { margin: 0 0 1.5rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .kicker.light { color: rgba(255,255,255,.72); }
 h1, h2, blockquote { margin: 0; font-family: var(--serif); font-weight: 500; line-height: .94; letter-spacing: -.035em; }
 h1 { max-width: 60rem; font-size: clamp(3.5rem, 7.6vw, 8rem); }
 h1 em, h2 em, blockquote em { color: var(--pink); font-weight: 500; }
 .hero__lead { max-width: 39rem; margin: 2rem 0 2.2rem; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.6; }
+.hero__development { display: grid; gap: .35rem; max-width: 39rem; margin-top: 1.6rem; padding: 1rem 1.1rem; border-left: 2px solid var(--pink); color: #fff; background: rgba(20,15,16,.48); text-decoration: none; backdrop-filter: blur(7px); }
+.hero__development span { color: var(--pink-soft); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hero__development strong { font-size: .92rem; font-weight: 500; line-height: 1.5; }
+.hero__development:hover strong, .hero__development:focus-visible strong { text-decoration: underline; text-underline-offset: .25rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.6rem; padding: .9rem 1.5rem; border: 0; border-radius: 100px; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-align: center; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
 .button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(0,0,0,.18); }
 .button--pink { color: var(--ink); background: var(--pink); }
